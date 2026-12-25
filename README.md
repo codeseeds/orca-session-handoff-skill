@@ -1,8 +1,69 @@
 # orca-session-handoff
 
-[Orca](https://orca.computer) 터미널 안에서 도는 Claude Code 세션이 **인계서를 쓰고 → 스스로 `/clear` 하고 → 새 세션에 인계서를 읽혀 이어서 진행**하게 하는 스킬.
+**English** | [한국어](#한국어)
 
-A Claude Code skill that lets a session running inside an Orca terminal write a handoff note, clear itself, and have the fresh session pick the work back up.
+A Claude Code skill that lets a session running inside an [Orca](https://orca.computer) terminal **write a handoff note → run `/clear` on itself → have the fresh session read the note and carry on**.
+
+## Why
+
+Claude Code cannot send `/clear` to its own session. This skill opens a helper Orca terminal that waits for the current response to finish, sends `/clear`, confirms that a new session transcript has appeared, and then sends "인계서 {path} 를 읽고 이어서 진행해줘." ("Read the handoff note at {path} and continue."). Whenever a step is uncertain, it stops instead of sending, so the same prompt is never sent twice and the work never runs twice.
+
+## Requirements
+
+- **Orca** — the `orca` CLI on `PATH`
+- **Claude Code** — the session must run inside an Orca terminal (the `ORCA_TERMINAL_HANDLE` environment variable). Outside Orca, the skill only writes the handoff note and leaves `/clear` to you.
+- **bash** (including the macOS default bash 3.2)
+
+## Installation (user scope recommended)
+
+```bash
+claude plugin marketplace add codeseeds/orca-session-handoff-skill
+claude plugin install orca-session-handoff@orca-session-handoff --scope user
+```
+
+Start a new session (or run `/reload-plugins`) and check that `orca-session-handoff` appears in the skill list.
+
+> ⚠️ If the old `~/.claude/skills/session-handoff/` folder is still there, two skills doing the same job get registered. Once you move to the plugin, remove that folder.
+
+### Update / remove
+
+```bash
+claude plugin marketplace update orca-session-handoff
+claude plugin update orca-session-handoff@orca-session-handoff
+claude plugin uninstall orca-session-handoff@orca-session-handoff
+```
+
+## Usage
+
+In a Claude Code session inside an Orca terminal:
+
+```
+Write a handoff note, clear the session, and continue
+```
+
+The skill's triggers are mostly Korean phrases (e.g. "인계서 쓰고 clear 하고 이어서 진행해줘"), but asking for a session handoff or a clear in English works too.
+
+| What you ask for | What it does |
+|---|---|
+| Clear / empty / hand off the session | Wrap up → write the note → schedule the swap → end the response |
+| Only a handoff note | Writes the note, then asks whether to clear as well |
+| "The context is full" | Asks whether to hand off and clear |
+
+The note is written to `~/.claude/handoffs/{project}-{YYYY-MM-DD-HHMM}.md` by default. Don't type in the input box while the swap runs. If it fails, the reason is left in the helper terminal `orca-session-handoff` (on success the tab closes itself).
+
+Environment variables: `HANDOFF_IDLE_MS` (how long to wait for the response to finish, default 600000), `HANDOFF_POLL_SECONDS` (how long to wait for the new session, default 60).
+
+## License
+
+MIT
+
+---
+
+# 한국어
+
+[English](#orca-session-handoff) | **한국어**
+
+[Orca](https://orca.computer) 터미널 안에서 도는 Claude Code 세션이 **인계서를 쓰고 → 스스로 `/clear` 하고 → 새 세션에 인계서를 읽혀 이어서 진행**하게 하는 스킬.
 
 ## 왜 필요한가
 
