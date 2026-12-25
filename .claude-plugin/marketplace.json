@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "orca-session-handoff",
+  "description": "Orca 세션 인계(인계서 → /clear → 이어서 진행) 스킬 마켓플레이스.",
+  "owner": {
+    "name": "codeseeds"
+  },
+  "plugins": [
+    {
+      "name": "orca-session-handoff",
+      "description": "인계서를 쓰고, 보조 Orca 터미널이 이 응답이 끝나기를 기다렸다가 /clear를 보내고 새 세션에 인계서를 읽으라고 보낸다.",
+      "author": {
+        "name": "codeseeds"
+      },
+      "category": "productivity",
+      "source": "."
+    }
+  ]
+}

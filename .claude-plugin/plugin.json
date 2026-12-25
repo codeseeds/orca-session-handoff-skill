@@ -1,0 +1,19 @@
+{
+  "name": "orca-session-handoff",
+  "version": "0.1.0",
+  "description": "Orca 터미널 안의 Claude Code 세션이 인계서를 쓰고 스스로 /clear 한 뒤, 새 세션에 인계서를 읽혀 이어서 진행하게 하는 스킬.",
+  "author": {
+    "name": "codeseeds"
+  },
+  "homepage": "https://github.com/codeseeds/orca-session-handoff-skill",
+  "repository": "https://github.com/codeseeds/orca-session-handoff-skill",
+  "license": "MIT",
+  "keywords": [
+    "orca",
+    "claude-code",
+    "clear",
+    "handoff",
+    "session",
+    "skills"
+  ]
+}
